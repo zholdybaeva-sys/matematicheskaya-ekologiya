@@ -312,6 +312,17 @@ a.badge.exc:hover{border-color:var(--green3)}
 .lv-chip.low{background:var(--lvl-low);color:#1d2924}
 .lv-chip.mid{background:var(--lvl-mid);color:#fff}
 .lv-chip.high{background:var(--lvl-high);color:#fff}
+.impl-intro{color:var(--muted);font-size:14.5px;max-width:760px;margin:-6px 0 16px}
+.impl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.impl-card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--green3);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column}
+.impl-card.approb{border-top-color:var(--gold)}
+.impl-kind{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green2);background:var(--mint);padding:3px 9px;border-radius:999px}
+.impl-card.approb .impl-kind{color:var(--gold-ink);background:#f6efe0}
+.impl-card h4{font-family:var(--serif);font-weight:500;color:var(--green);font-size:22px;margin:12px 0 2px}
+.impl-region{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.impl-org{font-size:13.5px;font-weight:600;color:#2c3a33;margin:0 0 8px;line-height:1.45}
+.impl-text{font-size:13.5px;color:var(--muted);margin:0}
+.impl-act{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--green2);margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
 .reviews-title{font-size:26px;margin:48px 0 16px}
 .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .review{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column}
@@ -428,6 +439,7 @@ button.text-link{background:none;border:0;border-bottom:1px solid transparent;pa
   .stats{grid-template-columns:repeat(2,1fr)}
   .charts{grid-template-columns:1fr}
   .reviews{grid-template-columns:1fr}
+  .impl-grid{grid-template-columns:1fr}
   .author{grid-template-columns:240px 1fr;gap:28px}
   .footer-grid{grid-template-columns:1fr 1fr}
   .footer-org{grid-column:1/-1}

@@ -76,6 +76,7 @@
     renderRegion();
     renderResults();
     renderReviews();
+    renderImpl();
     renderJournal();
     if (!$("#taskModal").hidden) renderModal();
     if (!$("#docModal").hidden) renderDoc();
@@ -414,6 +415,19 @@
       <tfoot><tr><th scope="row">${esc(t("jAvg"))}</th><td class="num">${avg(1)}</td><td class="num">${avg(2)}</td><td class="num">${avg(3)}</td><td class="num tot">${fmt(tot(1))}</td><td></td>
         <td class="num">${avg(4)}</td><td class="num">${avg(5)}</td><td class="num">${avg(6)}</td><td class="num tot">${fmt(tot(4))}</td><td></td>
         <td class="num delta up">+${fmt(Math.round(tot(4) * 100) / 100 - Math.round(tot(1) * 100) / 100)}</td></tr></tfoot>`;
+  }
+
+  function renderImpl() {
+    if (typeof IMPLEMENTATION === "undefined") return;
+    $("#implGrid").innerHTML = IMPLEMENTATION.map((x) => `
+      <article class="impl-card ${x.kind}">
+        <span class="impl-kind">${esc(t(x.kind === "approb" ? "implApprob" : "implUse"))}</span>
+        <h4>${esc(L(x.place))}</h4>
+        <p class="impl-region">${esc(L(x.region))}</p>
+        <p class="impl-org">${esc(x.org)}</p>
+        <p class="impl-text">${esc(L(x.text))}</p>
+        ${x.kind === "impl" ? `<p class="impl-act">${icon("check")}<span>${esc(t("implAct"))}</span></p>` : ""}
+      </article>`).join("");
   }
 
   function renderReviews() {
